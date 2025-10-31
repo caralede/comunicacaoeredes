@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Interativo de Redes e Comunicação</title>
+    <a href="index.html">voltar para o Menu</a>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter para todo o corpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Fundo escuro */
+        }
+        /* Estilo para animação de abertura do conteúdo */
+        .accordion-content {
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            padding: 0 1.5rem; /* Padding horizontal fixo */
+        }
+        .accordion-content.active {
+            max-height: 500px; /* Valor grande o suficiente para o conteúdo */
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="min-h-screen p-4 sm:p-8 flex items-start justify-center">
+        <div class="w-full max-w-4xl">
+            <!-- Título Principal -->
+            <header class="text-center mb-10 p-6 bg-gray-800 rounded-xl shadow-2xl">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-teal-400">
+                    O Mundo Conectado: Guia de Comunicação e Redes
+                </h1>
+                <p class="mt-2 text-gray-400 text-lg">
+                    Conceitos essenciais para entender como funcionam as conexões digitais.
+                </p>
+            </header>
+
+            <!-- Seções de Acordeão Interativo -->
+            <div id="accordion-container" class="space-y-4">
+
+                <!-- 1. A Comunicação e o Mundo -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">1. A Comunicação e o Mundo Digital</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <p class="mb-4">
+                            A comunicação moderna é a espinha dorsal da sociedade. A <strong>Internet</strong>, como a maior rede de todas, transformou radicalmente a maneira como interagimos, fazemos negócios, estudamos e nos divertimos. Ela permite a troca instantânea de informações em escala global.
+                        </p>
+                        <p>
+                            Essa infraestrutura digital não apenas acelera a troca de dados, mas também cria comunidades virtuais, impulsiona a inovação e democratiza o acesso ao conhecimento. Tudo isso é possível graças à padronização e interconexão de diversas redes menores.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Conceitos de Rede: LAN, WAN, Internet -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">2. Tipos de Rede: LAN, WAN e a Internet</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <ul class="space-y-3">
+                            <li>
+                                <strong class="text-teal-400">LAN (Local Area Network):</strong> Uma rede que interconecta dispositivos em uma área limitada, como uma casa, escola ou escritório. Ela é caracterizada por altas velocidades de dados e baixa latência.
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">WAN (Wide Area Network):</strong> Uma rede que se estende por uma grande área geográfica, como cidades, estados ou países. Ela conecta múltiplas LANs, e o exemplo mais conhecido de WAN é a própria <strong>Internet</strong>.
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">Internet:</strong> É a rede global de redes, que utiliza a suite de protocolos TCP/IP para ligar bilhões de dispositivos em todo o planeta. É o maior e mais complexo sistema de comunicação já criado.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3. Protocolos Fundamentais: TCP/IP e HTTP -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">3. Protocolos Fundamentais: TCP/IP e HTTP</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <ul class="space-y-3">
+                            <li>
+                                <strong class="text-teal-400">TCP/IP (Transmission Control Protocol/Internet Protocol):</strong> É o conjunto (suite) de protocolos que governa toda a Internet.
+                                <ul class="list-disc list-inside ml-4 mt-1">
+                                    <li><strong class="font-medium">IP:</strong> Responsável pelo <strong>endereçamento</strong> e roteamento de pacotes de dados. Ele garante que os dados cheguem ao destino correto.</li>
+                                    <li><strong class="font-medium">TCP:</strong> Garante a <strong>entrega confiável</strong> dos dados, dividindo-os em pacotes no envio e remontando-os no recebimento, retransmitindo pacotes perdidos.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">HTTP (HyperText Transfer Protocol):</strong> É o protocolo utilizado para transferir páginas web e outros recursos de hipertexto na World Wide Web (WWW). É a base da comunicação entre navegadores (clientes) e servidores web.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. Endereçamento (IP) -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">4. Endereçamento IP: A Identidade Digital</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <p class="mb-3">
+                            O <strong>Endereço IP (Internet Protocol)</strong> é um rótulo numérico exclusivo atribuído a cada dispositivo conectado a uma rede de computadores que usa o protocolo IP para comunicação. Ele serve a dois propósitos principais: identificação da interface de rede do host e endereçamento de localização.
+                        </p>
+                        <p class="mb-3">
+                            Existem duas versões principais:
+                        </p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li>
+                                <strong class="text-teal-400">IPv4:</strong> Formato de 32 bits (ex: 192.168.1.1). Como as 4,3 bilhões de combinações estão se esgotando, ele está sendo complementado.
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">IPv6:</strong> Formato de 128 bits (ex: 2001:db8::1). Oferece um número virtualmente ilimitado de endereços, sendo o futuro da internet.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5. Dispositivos de Rede: Roteador e Switch -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">5. Dispositivos de Rede: Roteador e Switch</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <ul class="space-y-4">
+                            <li>
+                                <strong class="text-teal-400">Roteador (Router):</strong>
+                                <p class="ml-2">O roteador é um dispositivo fundamental que <strong>conecta redes diferentes</strong> (por exemplo, sua LAN doméstica à Internet WAN). Sua principal função é determinar o melhor caminho para enviar pacotes de dados, usando os Endereços IP, para que cheguem ao seu destino correto.</p>
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">Switch:</strong>
+                                <p class="ml-2">O switch opera dentro de uma única rede (LAN). Ele recebe quadros de dados e os encaminha apenas para o dispositivo de destino específico, utilizando o <strong>Endereço MAC</strong> de cada dispositivo. Isso aumenta a eficiência da rede, evitando que os dados sejam enviados para todos os dispositivos.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script JavaScript para o Acordeão -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const headers = document.querySelectorAll('.accordion-header');
+
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.closest('.accordion-item');
+                    const content = item.querySelector('.accordion-content');
+                    const icon = header.querySelector('svg');
+                    const isActive = content.classList.contains('active');
+
+                    // Fecha todos os outros itens
+                    document.querySelectorAll('.accordion-content.active').forEach(openContent => {
+                        if (openContent !== content) {
+                            openContent.classList.remove('active');
+                            openContent.closest('.accordion-item').querySelector('svg').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Alterna o item clicado
+                    if (isActive) {
+                        content.classList.remove('active');
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        content.classList.add('active');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

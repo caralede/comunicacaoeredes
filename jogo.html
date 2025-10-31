@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Interativo de Redes e Comunicação</title>
+    <!-- Carregamento do Tailwind CSS (CSS) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter para todo o corpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Fundo escuro */
+        }
+        /* Estilo para animação de abertura do conteúdo (Acordeão) */
+        .accordion-content {
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            padding: 0 1.5rem; /* Padding horizontal fixo */
+        }
+        .accordion-content.active {
+            max-height: 800px; /* Aumentado para acomodar o quiz */
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Estilo para os botões do Quiz */
+        .quiz-button {
+            transition: transform 0.1s ease-in-out, background-color 0.2s;
+        }
+        .quiz-button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="min-h-screen p-4 sm:p-8 flex items-start justify-center">
+        <div class="w-full max-w-4xl">
+            <!-- Título Principal -->
+            <header class="text-center mb-10 p-6 bg-gray-800 rounded-xl shadow-2xl">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-teal-400">
+                    O Mundo Conectado: Guia de Comunicação e Redes
+                </h1>
+                <p class="mt-2 text-gray-400 text-lg">
+                    Conceitos essenciais para entender como funcionam as conexões digitais.
+                </p>
+            </header>
+
+            <!-- Seções de Acordeão Interativo -->
+            <div id="accordion-container" class="space-y-4">
+
+                <!-- 1. A Comunicação e o Mundo -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">1. A Comunicação e o Mundo Digital</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <p class="mb-4">
+                            A comunicação moderna é a espinha dorsal da sociedade. A <strong>Internet</strong>, como a maior rede de todas, transformou radicalmente a maneira como interagimos, fazemos negócios, estudamos e nos divertimos. Ela permite a troca instantânea de informações em escala global.
+                        </p>
+                        <p>
+                            Essa infraestrutura digital não apenas acelera a troca de dados, mas também cria comunidades virtuais, impulsiona a inovação e democratiza o acesso ao conhecimento. Tudo isso é possível graças à padronização e interconexão de diversas redes menores.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Conceitos de Rede: LAN, WAN, Internet -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">2. Tipos de Rede: LAN, WAN e a Internet</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <ul class="space-y-3">
+                            <li>
+                                <strong class="text-teal-400">LAN (Local Area Network):</strong> Uma rede que interconecta dispositivos em uma área limitada, como uma casa, escola ou escritório. Ela é caracterizada por altas velocidades de dados e baixa latência.
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">WAN (Wide Area Network):</strong> Uma rede que se estende por uma grande área geográfica, como cidades, estados ou países. Ela conecta múltiplas LANs, e o exemplo mais conhecido de WAN é a própria <strong>Internet</strong>.
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">Internet:</strong> É a rede global de redes, que utiliza a suite de protocolos TCP/IP para ligar bilhões de dispositivos em todo o planeta. É o maior e mais complexo sistema de comunicação já criado.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3. Protocolos Fundamentais: TCP/IP e HTTP -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">3. Protocolos Fundamentais: TCP/IP e HTTP</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <ul class="space-y-3">
+                            <li>
+                                <strong class="text-teal-400">TCP/IP (Transmission Control Protocol/Internet Protocol):</strong> É o conjunto (suite) de protocolos que governa toda a Internet.
+                                <ul class="list-disc list-inside ml-4 mt-1">
+                                    <li><strong class="font-medium">IP:</strong> Responsável pelo <strong>endereçamento</strong> e roteamento de pacotes de dados. Ele garante que os dados cheguem ao destino correto.</li>
+                                    <li><strong class="font-medium">TCP:</strong> Garante a <strong>entrega confiável</strong> dos dados, dividindo-os em pacotes no envio e remontando-os no recebimento, retransmitindo pacotes perdidos.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">HTTP (HyperText Transfer Protocol):</strong> É o protocolo utilizado para transferir páginas web e outros recursos de hipertexto na World Wide Web (WWW). É a base da comunicação entre navegadores (clientes) e servidores web.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. Endereçamento (IP) -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">4. Endereçamento IP: A Identidade Digital</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <p class="mb-3">
+                            O <strong>Endereço IP (Internet Protocol)</strong> é um rótulo numérico exclusivo atribuído a cada dispositivo conectado a uma rede de computadores que usa o protocolo IP para comunicação. Ele serve a dois propósitos principais: identificação da interface de rede do host e endereçamento de localização.
+                        </p>
+                        <p class="mb-3">
+                            Existem duas versões principais:
+                        </p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li>
+                                <strong class="text-teal-400">IPv4:</strong> Formato de 32 bits (ex: 192.168.1.1). Como as 4,3 bilhões de combinações estão se esgotando, ele está sendo complementado.
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">IPv6:</strong> Formato de 128 bits (ex: 2001:db8::1). Oferece um número virtualmente ilimitado de endereços, sendo o futuro da internet.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5. Dispositivos de Rede: Roteador e Switch -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-xl font-semibold text-white">5. Dispositivos de Rede: Roteador e Switch</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <ul class="space-y-4">
+                            <li>
+                                <strong class="text-teal-400">Roteador (Router):</strong>
+                                <p class="ml-2">O roteador é um dispositivo fundamental que <strong>conecta redes diferentes</strong> (por exemplo, sua LAN doméstica à Internet WAN). Sua principal função é determinar o melhor caminho para enviar pacotes de dados, usando os Endereços IP, para que cheguem ao seu destino correto.</p>
+                            </li>
+                            <li>
+                                <strong class="text-teal-400">Switch:</strong>
+                                <p class="ml-2">O switch opera dentro de uma única rede (LAN). Ele recebe quadros de dados e os encaminha apenas para o dispositivo de destino específico, utilizando o <strong>Endereço MAC</strong> de cada dispositivo. Isso aumenta a eficiência da rede, evitando que os dados sejam enviados para todos os dispositivos.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6. Jogo: Quiz de Conceitos de Rede (O foco principal do pedido) -->
+                <div class="accordion-item bg-gray-800 rounded-xl shadow-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left focus:outline-none transition duration-300 hover:bg-gray-700 rounded-xl">
+                        <span class="text-2xl font-bold text-yellow-400">6. 🎮 Jogo: Quiz de Conceitos de Rede! (10 Perguntas)</span>
+                        <svg class="w-6 h-6 text-teal-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="accordion-content text-gray-300">
+                        <div id="quiz-container" class="p-4 bg-gray-900 rounded-lg">
+                            <h2 id="quiz-status" class="text-xl font-semibold mb-4 text-center text-teal-300">Preparado? Clique em Iniciar!</h2>
+
+                            <!-- Área da Pergunta -->
+                            <p id="question-text" class="text-lg mb-6 text-white text-center"></p>
+
+                            <!-- Área das Opções -->
+                            <div id="options-container" class="flex flex-col space-y-3 mb-6">
+                                <!-- Botões de opção serão injetados aqui pelo JavaScript -->
+                            </div>
+
+                            <!-- Botão de Iniciar/Próxima Pergunta -->
+                            <button id="start-button" class="w-full py-3 bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-lg quiz-button">
+                                Iniciar Quiz
+                            </button>
+                            
+                            <!-- Exibição de Resultado/Feedback -->
+                            <p id="feedback-message" class="mt-4 text-center font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script JavaScript para o Acordeão e o Jogo -->
+    <script>
+        // --- Lógica do Acordeão ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const headers = document.querySelectorAll('.accordion-header');
+
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.closest('.accordion-item');
+                    const content = item.querySelector('.accordion-content');
+                    const icon = header.querySelector('svg');
+                    const isActive = content.classList.contains('active');
+
+                    // Fecha todos os outros itens
+                    document.querySelectorAll('.accordion-content.active').forEach(openContent => {
+                        if (openContent !== content) {
+                            openContent.classList.remove('active');
+                            openContent.closest('.accordion-item').querySelector('svg').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Alterna o item clicado
+                    if (isActive) {
+                        content.classList.remove('active');
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        content.classList.add('active');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+
+            // --- Lógica do Jogo (Quiz) ---
+            // AQUI ESTÃO AS 10 PERGUNTAS SOLICITADAS.
+            const quizQuestions = [
+                {
+                    question: "Qual tipo de rede (LAN ou WAN) abrange uma cidade, um país ou o globo?",
+                    options: ["LAN", "PAN", "WAN"],
+                    answer: "WAN"
+                },
+                {
+                    question: "Qual parte do TCP/IP é responsável pelo ENDEREÇAMENTO dos pacotes de dados?",
+                    options: ["TCP", "HTTP", "IP"],
+                    answer: "IP"
+                },
+                {
+                    question: "Qual dispositivo CONECTA REDES DIFERENTES (ex: sua LAN doméstica à Internet WAN)?",
+                    options: ["Switch", "Hub", "Roteador"],
+                    answer: "Roteador"
+                },
+                {
+                    question: "O que o protocolo HTTP permite transferir?",
+                    options: ["Apenas dados binários", "Páginas Web e Hipertexto", "Arquivos de E-mail"],
+                    answer: "Páginas Web e Hipertexto"
+                },
+                {
+                    question: "O que o Endereço IP faz?",
+                    options: ["Garante a entrega confiável", "Identifica a localização de um dispositivo na rede", "Filtra spam"],
+                    answer: "Identifica a localização de um dispositivo na rede"
+                },
+                {
+                    question: "Qual dispositivo de rede opera dentro de uma única rede local (LAN) e usa o Endereço MAC para encaminhar dados de forma eficiente?",
+                    options: ["Roteador", "Modem", "Switch"],
+                    answer: "Switch"
+                },
+                {
+                    question: "O que o protocolo TCP (Transmission Control Protocol) garante na comunicação de dados?",
+                    options: ["Apenas o endereçamento correto", "A velocidade máxima de transmissão", "A entrega confiável e ordenada dos pacotes"],
+                    answer: "A entrega confiável e ordenada dos pacotes"
+                },
+                {
+                    question: "Qual a principal limitação do Endereço IPv4 que levou à criação do IPv6?",
+                    options: ["A baixa velocidade de conexão", "O esgotamento do número de endereços disponíveis", "A falta de segurança"],
+                    answer: "O esgotamento do número de endereços disponíveis"
+                },
+                // NOVAS PERGUNTAS ADICIONADAS
+                {
+                    question: "Em qual camada do Modelo OSI o Roteador opera para tomar decisões de encaminhamento entre redes?",
+                    options: ["Camada de Transporte", "Camada de Rede", "Camada de Sessão"],
+                    answer: "Camada de Rede"
+                },
+                {
+                    question: "Qual serviço traduz nomes de domínio legíveis por humanos (como 'google.com') em Endereços IP numéricos?",
+                    options: ["DHCP (Protocolo de Configuração Dinâmica de Host)", "VPN (Rede Privada Virtual)", "DNS (Sistema de Nomes de Domínio)"],
+                    answer: "DNS (Sistema de Nomes de Domínio)"
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let gameStarted = false;
+
+            const quizStatus = document.getElementById('quiz-status');
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const startButton = document.getElementById('start-button');
+            const feedbackMessage = document.getElementById('feedback-message');
+
+            function startGame() {
+                // Mistura as perguntas para variar
+                quizQuestions.sort(() => Math.random() - 0.5);
+
+                currentQuestionIndex = 0;
+                score = 0;
+                gameStarted = true;
+                startButton.textContent = 'Próxima Pergunta';
+                feedbackMessage.textContent = '';
+                displayQuestion();
+            }
+
+            function displayQuestion() {
+                if (currentQuestionIndex >= quizQuestions.length) {
+                    showResults();
+                    return;
+                }
+
+                const currentQ = quizQuestions[currentQuestionIndex];
+                
+                quizStatus.textContent = `Pergunta ${currentQuestionIndex + 1} de ${quizQuestions.length}`;
+                questionText.textContent = currentQ.question;
+                optionsContainer.innerHTML = ''; // Limpa opções anteriores
+                startButton.style.display = 'none'; // Esconde o botão Próxima
+
+                currentQ.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.classList.add(
+                        'quiz-button', 'py-3', 'px-4', 'bg-gray-700', 'hover:bg-teal-800', 
+                        'text-white', 'font-medium', 'rounded-lg', 'shadow-md', 'text-sm'
+                    );
+                    button.onclick = () => checkAnswer(option, button, currentQ.answer);
+                    optionsContainer.appendChild(button);
+                });
+            }
+
+            function checkAnswer(selectedOption, clickedButton, correctAnswer) {
+                // Desabilita todos os botões após a seleção
+                Array.from(optionsContainer.children).forEach(btn => btn.disabled = true);
+
+                if (selectedOption === correctAnswer) {
+                    score++;
+                    clickedButton.classList.add('bg-green-600', 'ring-2', 'ring-green-400');
+                    feedbackMessage.textContent = '✅ Correto! Boa!';
+                    feedbackMessage.classList.remove('text-red-400');
+                    feedbackMessage.classList.add('text-green-400');
+                } else {
+                    clickedButton.classList.add('bg-red-600', 'ring-2', 'ring-red-400');
+                    // Destaca a resposta correta
+                    Array.from(optionsContainer.children).find(btn => btn.textContent === correctAnswer).classList.add('bg-green-800');
+                    feedbackMessage.textContent = `❌ Errado. A resposta correta era: ${correctAnswer}.`;
+                    feedbackMessage.classList.remove('text-green-400');
+                    feedbackMessage.classList.add('text-red-400');
+                }
+                
+                startButton.style.display = 'block'; // Mostra o botão Próxima
+                currentQuestionIndex++;
+            }
+
+            function showResults() {
+                gameStarted = false;
+                quizStatus.textContent = 'Fim do Quiz!';
+                questionText.textContent = `Você acertou ${score} de ${quizQuestions.length} perguntas!`;
+                optionsContainer.innerHTML = '';
+                feedbackMessage.textContent = score === quizQuestions.length ? 
+                    '🌟 Excelente! Você domina os conceitos de rede!' : 
+                    '🤓 Revise os tópicos e tente novamente para melhorar sua pontuação.';
+                feedbackMessage.classList.remove('text-green-400', 'text-red-400');
+                feedbackMessage.classList.add('text-yellow-400');
+
+                startButton.textContent = 'Jogar Novamente';
+            }
+
+            startButton.addEventListener('click', () => {
+                if (!gameStarted || startButton.textContent === 'Jogar Novamente') {
+                    startGame();
+                } else {
+                    displayQuestion();
+                }
+            });
+
+            // Oculta a área de quiz ao carregar, até que o usuário abra o acordeão e clique em iniciar.
+            questionText.textContent = '';
+            
+        });
+    </script>
+
+</body>
+</html>

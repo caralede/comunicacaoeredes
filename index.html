@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Área de Trabalho</title>
+    l : Menu</h1 > <h2>tema do site</h2> <div id="Menu"> <a href="conteudo.html">Conteudo</a> <a href="jogo.html">jogo</a> <a href="quiz.html">quiz</a>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Evita barras de rolagem desnecessárias */
+            user-select: none; /* Melhora a sensação de desktop */
+        }
+        /* Estilo de fundo que simula um wallpaper (degradê suave) */
+        .desktop-background {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); /* Azul profundo e vibrante */
+        }
+        /* Estilo para a janela arrastável */
+        .draggable-window {
+            min-width: 250px;
+            min-height: 150px;
+            z-index: 100; /* Garante que fique acima de outros elementos */
+        }
+        /* Estilo para a barra de título da janela (handle de arrasto) */
+        .window-header {
+            cursor: grab;
+        }
+    </style>
+</head>
+<body class="min-h-screen desktop-background">
+
+    <!-- Janela de Aplicativo Simulada -->
+    <div id="myWindow" class="draggable-window fixed top-1/4 left-1/4 bg-white rounded-lg shadow-2xl overflow-hidden">
+        <!-- Barra de Título (Handle de Arrastar) -->
+        <div id="windowHeader" class="window-header flex justify-between items-center bg-gray-700 text-white p-2 rounded-t-lg">
+            <span class="font-bold text-sm">📁 Meu Primeiro App</span>
+            <button id="closeButton" class="text-xs bg-red-500 hover:bg-red-600 px-2 py-1 rounded transition">
+                X
+            </button>
+        </div>
+        
+        <!-- Conteúdo da Janela -->
+        <div class="p-4 text-gray-800">
+            <h3 class="text-xl font-semibold mb-2">Bem-vindo à Área de Trabalho!</h3>
+            <p class="text-sm">Esta é uma janela de aplicativo simulada.</p>
+            <p class="mt-2 text-xs text-gray-500">
+                Você pode clicar e arrastar a barra de título acima para mover esta janela.
+            </p>
+        </div>
+    </div>
+
+    <!-- Barra de Tarefas (Taskbar) Fixa na Parte Inferior -->
+    <footer class="fixed bottom-0 left-0 w-full bg-gray-900 bg-opacity-80 backdrop-blur-sm shadow-2xl p-2 flex justify-between items-center text-white z-50">
+        
+        <!-- Botão Iniciar/Apps -->
+        <button class="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded-md transition duration-200 focus:outline-none">
+            <!-- Ícone Windows/Iniciar simples (SVG) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+            <span class="hidden sm:inline">Iniciar</span>
+        </button>
+
+        <!-- Área de Ícones (Central ou Opcional) -->
+        <div class="flex space-x-3">
+            <span class="text-lg hover:text-blue-300 transition cursor-pointer">🏠</span>
+            <span class="text-lg hover:text-blue-300 transition cursor-pointer">🌐</span>
+            <span class="text-lg hover:text-blue-300 transition cursor-pointer">⚙️</span>
+        </div>
+
+        <!-- Relógio e Notificações -->
+        <div class="flex items-center space-x-4">
+            <div id="systemClock" class="text-sm font-mono tracking-wider">00:00:00</div>
+            <span class="text-xs text-gray-400 hidden sm:inline">PT-BR</span>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript para Funcionalidade do Desktop -->
+    <script>
+        // 1. Funcionalidade do Relógio na Barra de Tarefas
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-BR', { hour12: false });
+            document.getElementById('systemClock').textContent = timeString;
+        }
+        
+        // Atualiza o relógio a cada segundo
+        setInterval(updateClock, 1000);
+        // Chama a função imediatamente para evitar um segundo de atraso
+        updateClock();
+
+        // 2. Funcionalidade de Janela Arrastável (Drag and Drop)
+        const myWindow = document.getElementById('myWindow');
+        const windowHeader = document.getElementById('windowHeader');
+        let isDragging = false;
+        let offset = { x: 0, y: 0 };
+
+        windowHeader.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            // Calcula o deslocamento do mouse em relação ao topo/esquerda da janela
+            offset.x = e.clientX - myWindow.offsetLeft;
+            offset.y = e.clientY - myWindow.offsetTop;
+            windowHeader.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            
+            // Calcula a nova posição da janela
+            let newX = e.clientX - offset.x;
+            let newY = e.clientY - offset.y;
+
+            // Restringe o movimento para dentro dos limites da tela
+            newX = Math.max(0, Math.min(newX, window.innerWidth - myWindow.offsetWidth));
+            newY = Math.max(0, Math.min(newY, window.innerHeight - myWindow.offsetHeight - 40)); // -40 para a barra de tarefas
+
+            myWindow.style.left = newX + 'px';
+            myWindow.style.top = newY + 'px';
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                windowHeader.style.cursor = 'grab';
+            }
+        });
+
+        // 3. Funcionalidade de Fechar Janela
+        const closeButton = document.getElementById('closeButton');
+        closeButton.addEventListener('click', () => {
+            myWindow.classList.add('hidden'); // Simplesmente esconde a janela
+        });
+        
+        // Suporte a toque (Touch Support) para dispositivos móveis
+        windowHeader.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            isDragging = true;
+            offset.x = touch.clientX - myWindow.offsetLeft;
+            offset.y = touch.clientY - myWindow.offsetTop;
+            e.preventDefault(); // Evita o scroll padrão
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging || e.touches.length === 0) return;
+            const touch = e.touches[0];
+            let newX = touch.clientX - offset.x;
+            let newY = touch.clientY - offset.y;
+
+            newX = Math.max(0, Math.min(newX, window.innerWidth - myWindow.offsetWidth));
+            newY = Math.max(0, Math.min(newY, window.innerHeight - myWindow.offsetHeight - 40));
+
+            myWindow.style.left = newX + 'px';
+            myWindow.style.top = newY + 'px';
+            e.preventDefault();
+        });
+
+        document.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+    </script>
+
+</body>
+</html>
+
+    
